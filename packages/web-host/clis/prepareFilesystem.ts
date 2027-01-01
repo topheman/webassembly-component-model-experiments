@@ -1,4 +1,4 @@
-#!/usr/bin/env node --experimental-strip-types --no-warnings
+#!/usr/bin/env node --no-warnings
 import fs from "node:fs";
 import path from "node:path";
 import { program } from "commander";
