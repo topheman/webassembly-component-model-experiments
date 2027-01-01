@@ -170,7 +170,7 @@ Go check [topheman.github.io/webassembly-component-model-experiments](https://to
 
 ### Prerequisites
 
-- Rust 1.87+
+- [rustup](https://rustup.rs): it reads the Rust version, the WebAssembly targets and the components from [rust-toolchain.toml](rust-toolchain.toml)
 - Node.js 22.6.0+ (needs `--experimental-strip-types` flag)
 - Go 1.25+
 - [just](https://github.com/casey/just?tab=readme-ov-file#installation)
@@ -178,8 +178,8 @@ Go check [topheman.github.io/webassembly-component-model-experiments](https://to
 ### Setup
 
 ```bash
-# Add WebAssembly targets
-rustup target add wasm32-unknown-unknown wasm32-wasip1
+# Install the Rust toolchain pinned in rust-toolchain.toml, with its WebAssembly targets
+rustup toolchain install
 ```
 
 ```bash
@@ -226,7 +226,7 @@ just dl-wasi-sdk
 - Install [wasm-tools](https://github.com/bytecodealliance/wasm-tools) - same as C
 - Install [wkg](https://github.com/bytecodealliance/wasm-pkg-tools)
   ```bash
-  cargo binstall wkg
+  cargo binstall wkg@0.12.0
   ```
 
 ### pluginlab (rust) - REPL cli host
