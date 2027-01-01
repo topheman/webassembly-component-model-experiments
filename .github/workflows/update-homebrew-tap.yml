@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout source repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Update Homebrew Formula
         uses: topheman/update-homebrew-tap@v2
         with:

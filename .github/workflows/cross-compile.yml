@@ -26,7 +26,7 @@ jobs:
     runs-on: ${{ matrix.platform.runs-on }}
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       # The action below adds the target to `stable`, but cargo builds with the toolchain pinned in rust-toolchain.toml.
       - name: Install the pinned Rust toolchain with the target
         run: |
@@ -54,7 +54,7 @@ jobs:
           tar -cvf ${{ env.BINARY_NAME }}-${{ matrix.platform.target }}.tar.gz ${{ env.BINARY_NAME }} completions
           mv ${{ env.BINARY_NAME }}-${{ matrix.platform.target }}.tar.gz ../../compressed
       - name: Cache compressed binaries
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ./compressed
           key: ${{ matrix.platform.target }}-compressed-binaries-${{ github.sha }}
@@ -72,12 +72,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Restore cached compressed binaries
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ./compressed
           key: ${{ matrix.platform.target }}-compressed-binaries-${{ github.sha }}
       - name: Upload archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: ./compressed/
           name: ${{ env.BINARY_NAME }}-${{ matrix.platform.target }}.tar.gz
@@ -89,7 +89,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Create release draft
         uses: topheman/create-release-if-not-exist@v1
         with:
@@ -111,9 +111,9 @@ jobs:
           - target: aarch64-apple-darwin
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Restore cached compressed binaries
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ./compressed
           key: ${{ matrix.platform.target }}-compressed-binaries-${{ github.sha }}
