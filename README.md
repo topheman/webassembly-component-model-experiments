@@ -226,7 +226,7 @@ just dl-wasi-sdk
 - Install [wasm-tools](https://github.com/bytecodealliance/wasm-tools) - same as C
 - Install [wkg](https://github.com/bytecodealliance/wasm-pkg-tools)
   ```bash
-  cargo binstall wkg
+  cargo binstall wkg@0.12.0
   ```
 
 ### pluginlab (rust) - REPL cli host

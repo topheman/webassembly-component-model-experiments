@@ -41,7 +41,7 @@ jobs:
       - name: Check TinyGo Compiler
         run: tinygo version
       - name: Install wkg
-        run: cargo binstall wkg
+        run: cargo binstall wkg@0.12.0
 
       - name: Install cargo-component
         run: cargo binstall cargo-component@0.21.1
