@@ -18,7 +18,6 @@ The WIT files in `crates/pluginlab/wit` are the contract between two hosts, the 
 - `cargo-component`, `wasm-tools`, `wit-bindgen`, `wkg` and TinyGo are installed globally, so another project may have changed their version. When a plugin build fails, first compare them with the versions in `.github/workflows/rust-host.yml`. If they differ, tell the user before reinstalling one. For example, `wit-bindgen-go` cannot read the package built by `wkg` 0.16.4.
 - Use the Node version of `.nvmrc`, and npm, not pnpm or yarn.
 - When npm is configured with `ignore-scripts=true`, `npm run web-host:build` and `npm run web-host:dev` skip `prebuild` and `predev` without any message, and the website gets the plugins of an earlier build. Run `npm run prebuild` from `packages/web-host` first.
-- The `web-host` job runs on `ubuntu-24.04`, because Playwright 1.54 does not support Ubuntu 26.04.
 
 ## Checks
 
@@ -32,7 +31,6 @@ npm run test:e2e:like-in-ci     # Playwright, starts the preview of the last web
 ```
 
 - `npm run lint`, `cargo fmt --all --check` and `cargo clippy` already report issues on `master`. Add none, and do not reformat or fix code the change does not touch.
-- On macOS 27, the Firefox of Playwright 1.54 does not launch from a terminal, and each of its tests ends in a timeout ([playwright#42768](https://github.com/microsoft/playwright/issues/42768)). Set `CFFIXED_USER_HOME` to an empty folder that contains `Downloads`, `Library/Caches` and `Library/Application Support`.
 
 ## Merging and releasing
 
