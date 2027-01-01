@@ -20,11 +20,9 @@ jobs:
           echo "WASI_VERSION_FULL=27.0" >> $GITHUB_ENV
           echo "WASI_VERSION=27" >> $GITHUB_ENV
       - uses: actions/checkout@v4
-      - uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          target: wasm32-unknown-unknown
-          override: true
+      - name: Install the Rust toolchain pinned in rust-toolchain.toml
+        run: rustup toolchain install --no-self-update
+      - run: rustc --version
       - uses: cargo-bins/cargo-binstall@main
       - uses: extractions/setup-just@v3
       - uses: actions/setup-go@v5

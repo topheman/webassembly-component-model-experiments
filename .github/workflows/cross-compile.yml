@@ -19,14 +19,19 @@ jobs:
             target: x86_64-unknown-linux-gnu
           - runs-on: ubuntu-24.04-arm
             target: aarch64-unknown-linux-gnu
-          - runs-on: macos-14
+          - runs-on: macos-15
             target: x86_64-apple-darwin
-          - runs-on: macos-14
+          - runs-on: macos-15
             target: aarch64-apple-darwin
     runs-on: ${{ matrix.platform.runs-on }}
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
+      # The action below adds the target to `stable`, but cargo builds with the toolchain pinned in rust-toolchain.toml.
+      - name: Install the pinned Rust toolchain with the target
+        run: |
+          rustup toolchain install --no-self-update
+          rustup target add ${{ matrix.platform.target }}
       - name: Build binary
         uses: houseabsolute/actions-rust-cross@v1
         with:
