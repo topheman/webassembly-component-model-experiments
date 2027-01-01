@@ -171,7 +171,7 @@ Go check [topheman.github.io/webassembly-component-model-experiments](https://to
 ### Prerequisites
 
 - [rustup](https://rustup.rs): it reads the Rust version, the WebAssembly targets and the components from [rust-toolchain.toml](rust-toolchain.toml)
-- Node.js 22.6.0+ (needs `--experimental-strip-types` flag)
+- Node.js 26+
 - Go 1.25+
 - [just](https://github.com/casey/just?tab=readme-ov-file#installation)
 
