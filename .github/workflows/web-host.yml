@@ -3,8 +3,7 @@ on: [push, pull_request]
 
 jobs:
   build:
-    # Playwright 1.54 does not support Ubuntu 26.04, which `ubuntu-latest` now points to.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Set variables based on OS and architecture for just dl-wasi-sdk
         run: |
